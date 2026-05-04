@@ -3,6 +3,8 @@
  * Returns name="hp" so server actions can detect it via FormData.
  */
 
+import { honeypotCopy } from "@/lib/auth/copy";
+
 export function Honeypot() {
   return (
     <div
@@ -16,7 +18,7 @@ export function Honeypot() {
         overflow: "hidden",
       }}
     >
-      <label htmlFor="hp-website">Website</label>
+      <label htmlFor="hp-website">{honeypotCopy.label}</label>
       <input
         type="text"
         id="hp-website"

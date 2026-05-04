@@ -73,6 +73,6 @@ export async function signInAction(
   const session = await createSession(String(profile["id"]), ip);
   await setSessionCookie(session.id, session.expiresAt);
 
-  const next = safeNext(parsed.data.next, authConfig.defaultRedirectAfterSignIn);
+  const next = safeNext(parsed.data.next ?? null, authConfig.defaultRedirectAfterSignIn);
   redirect(next);
 }

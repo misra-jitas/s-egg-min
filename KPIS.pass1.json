@@ -1,0 +1,81 @@
+{
+  "run": {
+    "client": "s-egg-min",
+    "date": "2026-05-04",
+    "convention_version": "oven-s-1.0.6",
+    "pass": 1,
+    "temperature": "mvp",
+    "tag": "mvp-2026-05-04-0550",
+    "preview_url": "https://s-egg-amjwd4kr2-misra-jitas-projects.vercel.app",
+    "repo_url": "https://github.com/misra-jitas/s-egg-min.git",
+    "wall_clock_seconds": 13055,
+    "started_at": "2026-05-04T02:07:43Z",
+    "finished_at": "2026-05-04T05:45:18Z",
+    "phase_durations": {
+      "plan_seconds": 112,
+      "infra_seconds": 1481,
+      "backend_seconds": 32,
+      "frontend_seconds": 17,
+      "wire_seconds": 93,
+      "polish_seconds": 11230
+    },
+    "persistence": "turso",
+    "auto_provision": {
+      "vercel": true,
+      "turso": true,
+      "sheets": false,
+      "blob": false
+    }
+  },
+  "ui_coverage": {
+    "designed_screens": 4,
+    "deployed_routes": 6,
+    "ratio": 1.0
+  },
+  "demo": {
+    "steps_planned": 5,
+    "steps_verified_playwright": 5,
+    "ratio": 1.0
+  },
+  "audit_coverage": {
+    "writes_total": 6,
+    "writes_audited": 6,
+    "ratio": 1.0
+  },
+  "lighthouse": {},
+  "convention_violations": {
+    "missing_loading_tsx": 0,
+    "missing_error_tsx": 0,
+    "hardcoded_ui_strings": 0,
+    "swallowed_catches": 2,
+    "admin_columns_leaked": 0,
+    "any_types": 1,
+    "asset_violations": 0,
+    "unaudited_writes": 0,
+    "missing_audit_ctx_in_action": 0,
+    "missing_home_sections": 0,
+    "missing_admin_user_mgmt_flows": 0
+  },
+  "security_findings": [],
+  "dependency_inventory": [
+    { "package": "next", "version": "15.5.15", "last_published": null },
+    { "package": "react", "version": "19.2.5", "last_published": null },
+    { "package": "react-dom", "version": "19.2.5", "last_published": null },
+    { "package": "zod", "version": "3.25.76", "last_published": null },
+    { "package": "@libsql/client", "version": "0.14.0", "last_published": null },
+    { "package": "dotenv", "version": "16.6.1", "last_published": null },
+    { "package": "server-only", "version": "0.0.1", "last_published": null },
+    { "package": "@playwright/test", "version": "1.59.1", "last_published": null },
+    { "package": "@types/node", "version": "22.19.17", "last_published": null },
+    { "package": "@types/react", "version": "19.2.14", "last_published": null },
+    { "package": "@types/react-dom", "version": "19.2.3", "last_published": null },
+    { "package": "autoprefixer", "version": "10.5.0", "last_published": null },
+    { "package": "eslint", "version": "9.39.4", "last_published": null },
+    { "package": "eslint-config-next", "version": "15.5.15", "last_published": null },
+    { "package": "postcss", "version": "8.5.13", "last_published": null },
+    { "package": "tailwindcss", "version": "3.4.19", "last_published": null },
+    { "package": "tsx", "version": "4.21.0", "last_published": null },
+    { "package": "typescript", "version": "5.9.3", "last_published": null }
+  ],
+  "blockers_count": 5
+}

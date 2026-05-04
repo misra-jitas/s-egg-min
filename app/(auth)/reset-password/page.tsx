@@ -1,12 +1,10 @@
 import { authCopy } from "@/lib/auth/copy";
 import Link from "next/link";
 
-/**
- * Reset-password landing. Email is not wired this bake (BRIEF > Stack
- * overrides: Email NOT used), so this route renders an explanatory
- * notice instead of the form. The form scaffold lives in components/auth/
- * for the next bake / lift to oven-1.0.
- */
+// Reset-password landing. Email is not wired this bake (BRIEF section
+// "Stack overrides": Email NOT used), so this route renders an explanatory
+// notice instead of the form. The form scaffold lives in components/auth/
+// for the next bake / lift to oven-1.0.
 export default function ResetPasswordPage() {
   return (
     <main className="min-h-screen flex items-center justify-center px-6">

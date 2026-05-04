@@ -139,3 +139,33 @@ export const navCopy = {
   signIn: "Sign in",
   signOut: "Sign out",
 } as const;
+
+export const boundaryCopy = {
+  errorTitle: "Something went wrong",
+  errorRetry: "Try again",
+  errorGeneric: "An unexpected error occurred. The team has been notified.",
+  errorRoute: {
+    signIn: "We couldn't load the sign-in page. Please try again.",
+    signUp: "We couldn't load this page. Please try again.",
+    forgotPassword: "We couldn't load this page. Please try again.",
+    resetPassword: "We couldn't load this page. Please try again.",
+    verifyEmail: "We couldn't load this page. Please try again.",
+    notes: "We couldn't load your notes. Please try again.",
+    notesNew: "We couldn't load this page. Please try again.",
+    notesEdit: "We couldn't load this note. Please try again.",
+    adminUsers: "We couldn't load the user list. Please try again.",
+    adminUsersNew: "We couldn't load this page. Please try again.",
+  },
+  notFoundTitle: "Not found",
+  notFoundBody: "The page you were looking for could not be found.",
+  notFoundCta: "Go home",
+} as const;
+
+export const honeypotCopy = {
+  label: "Website",
+} as const;
+
+export const roleLabels = {
+  user: "user",
+  admin: "admin",
+} as const;

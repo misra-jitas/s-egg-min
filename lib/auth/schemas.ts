@@ -18,17 +18,17 @@ const strongPassword = z
 export const signInSchema = z.object({
   email: emailSchema,
   password: passwordBase,
-  hp: z.string().optional(),               // honeypot
-  turnstile: z.string().optional(),
-  next: z.string().optional(),
+  hp: z.string().nullish(),               // honeypot
+  turnstile: z.string().nullish(),
+  next: z.string().nullish(),
 });
 
 export const signOutSchema = z.object({}).optional();
 
 export const forgotPasswordSchema = z.object({
   email: emailSchema,
-  hp: z.string().optional(),
-  turnstile: z.string().optional(),
+  hp: z.string().nullish(),
+  turnstile: z.string().nullish(),
 });
 
 export const resetPasswordSchema = z

@@ -99,7 +99,7 @@ export function isHoneypotTriggered(value: unknown): boolean {
  * Cloudflare Turnstile verification. Silent skip if env unset.
  * 5s timeout via AbortController per immutable contract.
  */
-export async function verifyTurnstile(token: string | undefined, ip: string | null): Promise<boolean> {
+export async function verifyTurnstile(token: string | null | undefined, ip: string | null): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret) return true; // silent-skip
   if (!token) return false;

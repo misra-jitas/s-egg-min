@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { addUserAction } from "@/app/admin/users/actions";
-import { adminCopy } from "@/lib/auth/copy";
+import { adminCopy, roleLabels } from "@/lib/auth/copy";
 import type { ActionResult } from "@/lib/auth/result";
 
 export function AddUserForm() {
@@ -69,8 +69,8 @@ export function AddUserForm() {
           defaultValue="user"
           className="rounded-md border border-slate-300 px-2 py-1 text-sm"
         >
-          <option value="user">user</option>
-          <option value="admin">admin</option>
+          <option value="user">{roleLabels.user}</option>
+          <option value="admin">{roleLabels.admin}</option>
         </select>
       </div>
       <div className="flex items-center gap-2 pt-2">

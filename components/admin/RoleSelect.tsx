@@ -1,9 +1,10 @@
 "use client";
 
-import { useTransition } from "react";
+import { useFormStatus } from "react-dom";
 import { setRoleAction } from "@/app/admin/users/actions";
+import { roleLabels } from "@/lib/auth/copy";
 
-export function RoleSelect({
+function RoleSelectInner({
   userId,
   current,
   disabled,
@@ -12,16 +13,9 @@ export function RoleSelect({
   current: "user" | "admin";
   disabled?: boolean;
 }) {
-  const [pending, startTransition] = useTransition();
+  const { pending } = useFormStatus();
   return (
-    <form
-      action={(fd) => {
-        startTransition(() => {
-          setRoleAction(undefined, fd);
-        });
-      }}
-      className="inline"
-    >
+    <>
       <input type="hidden" name="user_id" value={userId} />
       <select
         name="role"
@@ -31,9 +25,26 @@ export function RoleSelect({
         className="text-sm rounded-md border border-slate-300 px-2 py-1 disabled:opacity-50"
         aria-label="Role"
       >
-        <option value="user">user</option>
-        <option value="admin">admin</option>
+        <option value="user">{roleLabels.user}</option>
+        <option value="admin">{roleLabels.admin}</option>
       </select>
+    </>
+  );
+}
+
+export function RoleSelect(props: {
+  userId: string;
+  current: "user" | "admin";
+  disabled?: boolean;
+}) {
+  return (
+    <form
+      action={async (fd: FormData) => {
+        await setRoleAction(undefined, fd);
+      }}
+      className="inline"
+    >
+      <RoleSelectInner {...props} />
     </form>
   );
 }
