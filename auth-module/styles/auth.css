@@ -1,0 +1,236 @@
+/* =============================================================================
+ * auth-module · auth.css
+ * =============================================================================
+ * All auth UI styles, lifted from inline `style={{...}}` props on the form
+ * components so we can drop `'unsafe-inline'` from `style-src` in our CSP.
+ *
+ * Token-driven theming. Every color / radius / spacing falls back through a
+ * `var(--token, default)` chain. Host projects override by defining custom
+ * properties in their own `styles/tokens.css` (or wherever they keep design
+ * tokens). Don't replace these `var(...)` references with hardcoded values —
+ * the cascade is the contract.
+ *
+ * Class prefix: `auth-` so this stylesheet won't collide with anything in
+ * the host project. Import once at the root layout:
+ *
+ *   import "@/styles/auth.css";
+ *
+ * (Or, after `cp auth-module/styles/auth.css styles/auth.css`, just import
+ * relative to your project's `styles/` folder.)
+ * ===========================================================================*/
+
+/* ---------- Layout shell ---------- */
+
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: var(--surface-muted, #f7f7f7);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface, white);
+  border: 1px solid var(--border, #e5e5e5);
+  border-radius: var(--radius, 12px);
+  padding: 40px 36px;
+  box-shadow: var(--shadow-card, 0 1px 3px rgba(0, 0, 0, 0.06));
+}
+
+/* ---------- Headings + meta text ---------- */
+
+.auth-heading {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.auth-sub {
+  color: var(--ink-dim, #666);
+  margin-bottom: 24px;
+}
+
+.auth-meta {
+  color: var(--ink-dim, #666);
+  font-size: 14px;
+  margin-top: 16px;
+  text-align: center;
+}
+
+.auth-hint {
+  color: var(--ink-dim, #666);
+  font-size: 13px;
+}
+
+.auth-link {
+  color: var(--ink, #111);
+  text-decoration: underline;
+}
+
+/* ---------- Form fields ---------- */
+
+.auth-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.auth-label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.auth-input {
+  height: 44px;
+  padding: 0 12px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #e5e5e5);
+  border-radius: var(--radius, 8px);
+  font-size: 15px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.auth-field-error {
+  color: var(--danger, #b00020);
+  font-size: 13px;
+}
+
+/* ---------- Buttons ---------- */
+
+.auth-button-primary {
+  height: 44px;
+  background: var(--accent, #111);
+  color: var(--accent-ink, #fff);
+  border: none;
+  border-radius: var(--radius, 8px);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+}
+
+.auth-button-secondary {
+  height: 44px;
+  background: transparent;
+  color: var(--ink, #111);
+  border: 1px solid var(--border, #e5e5e5);
+  border-radius: var(--radius, 8px);
+  font-size: 14px;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* Wraps the secondary CTA underneath a primary button. */
+.auth-button-secondary-row {
+  margin-top: 16px;
+}
+
+/* Inline row used for the "forgot password?" link sitting under the password
+ * field on the sign-in form. */
+.auth-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+/* ---------- Toasts (success / error banners) ---------- */
+
+.auth-toast {
+  padding: 12px 14px;
+  border-radius: var(--radius, 8px);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.auth-toast-error {
+  background: var(--danger-bg, #fdecea);
+  color: var(--danger, #b00020);
+}
+
+.auth-toast-success {
+  background: var(--success-bg, #e7f5ec);
+  color: var(--success, #1d7036);
+}
+
+/* ---------- Email display block (verify-email) ---------- */
+
+.auth-email-display {
+  padding: 10px 12px;
+  background: var(--surface-muted, #f7f7f7);
+  border: 1px solid var(--border, #e5e5e5);
+  border-radius: var(--radius, 8px);
+  font-size: 14px;
+  margin-bottom: 16px;
+  word-break: break-all;
+}
+
+/* ---------- Honeypot (visually hidden, off-screen, ARIA-skipped) ---------- */
+
+.auth-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Turnstile widget container ---------- */
+
+.auth-turnstile {
+  display: grid;
+  gap: 8px;
+}
+
+/* Spacer used between Turnstile and the submit button (replaces inline
+ * `<div style={{ height: 16 }} />`). */
+.auth-spacer-16 {
+  height: 16px;
+}
+
+/* ---------- Loading skeletons (loading.tsx) ---------- */
+
+.auth-skeleton-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.auth-skeleton {
+  background: var(--skeleton, #eee);
+  border-radius: 6px;
+}
+
+.auth-skeleton-heading {
+  height: 28px;
+}
+
+.auth-skeleton-sub {
+  height: 16px;
+}
+
+.auth-skeleton-sub--narrow {
+  width: 60%;
+}
+
+.auth-skeleton-row {
+  height: 44px;
+}
+
+/* ---------- Error boundaries (error.tsx) ---------- */
+
+.auth-error-title {
+  margin-bottom: 8px;
+}
+
+.auth-error-body {
+  color: var(--ink-dim, #666);
+  margin-bottom: 16px;
+}

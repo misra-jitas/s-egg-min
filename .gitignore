@@ -1,0 +1,30 @@
+# oven-s — Pass 1 baked output should commit, but not these:
+
+# secrets / env
+.env
+.env.local
+.env.*.local
+
+# node / next / vercel
+node_modules/
+.next/
+out/
+.vercel/
+
+# claude code session state
+.claude/
+
+# oven-s phase timing stash (used by polish to compute durations)
+.oven_start_time
+.oven_started_at
+.oven_phase_*_start
+
+# turso local replicas (when developer uses libsql locally)
+*.db
+*.db-shm
+*.db-wal
+
+# coverage / playwright
+coverage/
+playwright-report/
+test-results/

@@ -1,0 +1,44 @@
+{
+  "$schema": "Authoritative seed data for oven-s eggs. Phase 02 reads this and writes to the chosen adapter (turso INSERTs / sheets row appends / jsonrepo data files). Auth users are NOT seeded from here — they come from auth-module's auth_create_demo_user (admin@demo.example / demo1234, user@demo.example / demo1234) when the brief earns auth.",
+  "_meta": {
+    "convention_version": "oven-s-1.0",
+    "audit_table_template": "audit_YYYY_MM",
+    "notes": [
+      "One top-level key per entity declared in BRIEF.md > Entities + relations.",
+      "Each entity is an array of rows. Field names are snake_case to match adapter conventions.",
+      "IDs should be stable strings so re-running seed is idempotent.",
+      "Do NOT put password hashes or session rows here — those live in auth-module's Turso db when applicable."
+    ]
+  },
+  "entities": {
+    "_example_locations": [
+      {
+        "id": "loc_001",
+        "name": "Example Location 1",
+        "city": "Guadalajara",
+        "active": true,
+        "created_at": "2026-05-01T00:00:00Z"
+      },
+      {
+        "id": "loc_002",
+        "name": "Example Location 2",
+        "city": "Mexico City",
+        "active": true,
+        "created_at": "2026-05-01T00:00:00Z"
+      }
+    ]
+  },
+  "audit_seed": [
+    {
+      "_note": "Phase 02 inserts one synthetic 'seed' audit row per seeded entity so audit_coverage starts at 1.0 from the first read.",
+      "ts": "2026-05-01T00:00:00Z",
+      "actor": "system",
+      "action": "seed",
+      "entity": "_meta",
+      "entity_id": "initial",
+      "before": null,
+      "after": { "note": "egg hatched, seed applied" },
+      "ip": null
+    }
+  ]
+}
