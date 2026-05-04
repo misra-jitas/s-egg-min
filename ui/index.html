@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s-egg-min · static mock</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  /* The mock stacks all 4 logical "screens" vertically with section
+     dividers so the agent can see the full app surface at a glance.
+     Phase 04 splits them into separate Next.js routes per ui/README.md. */
+  body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+  .mock-divider {
+    border-top: 2px dashed #cbd5e1;
+    margin: 4rem 0 2rem;
+    text-align: center;
+    position: relative;
+  }
+  .mock-divider span {
+    background: #fff;
+    padding: 0 1rem;
+    color: #94a3b8;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    position: absolute;
+    top: -0.6rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+</style>
+</head>
+<body class="bg-white text-slate-900">
+
+<!-- ───────────────────────── home (/) ───────────────────────── -->
+<section id="home" class="min-h-screen flex flex-col">
+  <header class="border-b border-slate-200">
+    <nav class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#home" class="font-semibold tracking-tight">s-egg-min</a>
+      <a href="#sign-in-mock" class="text-sm rounded-md bg-slate-900 text-white px-3 py-1.5">Sign in</a>
+    </nav>
+  </header>
+  <main class="flex-1 flex items-center justify-center px-6">
+    <div class="max-w-xl text-center">
+      <h1 class="text-4xl font-semibold tracking-tight">The smallest hatchable egg.</h1>
+      <p class="mt-4 text-slate-600">
+        One entity, two roles, sign-in, and an admin who can create
+        more users. If this works end-to-end without manual surgery,
+        the oven-s pipeline is nailed.
+      </p>
+      <a href="#sign-in-mock" class="mt-8 inline-block rounded-md bg-slate-900 text-white px-5 py-2.5">
+        Sign in to continue →
+      </a>
+    </div>
+  </main>
+  <footer class="border-t border-slate-200 px-6 py-4 text-xs text-slate-500 text-center">
+    s-egg-min · oven-s regression test
+  </footer>
+</section>
+
+<div class="mock-divider"><span>signed in below</span></div>
+
+<!-- ─────────────────────── notes (/notes) ─────────────────────── -->
+<section id="notes" class="min-h-screen flex flex-col">
+  <header class="border-b border-slate-200">
+    <nav class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <a href="#home" class="font-semibold tracking-tight">s-egg-min</a>
+        <a href="#notes" class="text-sm font-medium text-slate-900 underline-offset-4 hover:underline">Notes</a>
+        <a href="#admin-users" class="text-sm font-medium text-slate-700 hover:underline">Admin · Users</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-sm text-slate-600">admin@demo.example</span>
+        <form action="/sign-out" method="post" class="inline">
+          <button class="text-sm rounded-md border border-slate-300 px-3 py-1.5">Sign out</button>
+        </form>
+      </div>
+    </nav>
+  </header>
+  <main class="flex-1 max-w-5xl mx-auto w-full px-6 py-8">
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-semibold">Notes</h1>
+      <a href="#notes-new" class="rounded-md bg-slate-900 text-white px-4 py-2 text-sm">+ New note</a>
+    </div>
+    <div class="overflow-hidden border border-slate-200 rounded-lg">
+      <table class="w-full text-sm">
+        <thead class="bg-slate-50 text-left">
+          <tr>
+            <th class="px-4 py-2 font-medium">Title</th>
+            <th class="px-4 py-2 font-medium">Author</th>
+            <th class="px-4 py-2 font-medium">Created</th>
+            <th class="px-4 py-2 font-medium text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200" data-test-id="notes-list">
+          <tr>
+            <td class="px-4 py-3 font-medium">Welcome to s-egg-min</td>
+            <td class="px-4 py-3 text-slate-600">admin@demo.example</td>
+            <td class="px-4 py-3 text-slate-600">2026-05-03 14:00</td>
+            <td class="px-4 py-3 text-right space-x-2">
+              <a href="#" class="text-slate-700 hover:underline text-sm">Edit</a>
+              <button class="text-rose-600 hover:underline text-sm">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-6 text-xs text-slate-500">
+      Empty state (when notes = 0): "No notes yet. Create your first one."
+    </p>
+  </main>
+</section>
+
+<div class="mock-divider"><span>create note form</span></div>
+
+<!-- ─────────────────── notes-new (/notes/new) ─────────────────── -->
+<section id="notes-new" class="min-h-screen flex flex-col">
+  <header class="border-b border-slate-200">
+    <nav class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#home" class="font-semibold tracking-tight">s-egg-min</a>
+      <span class="text-sm text-slate-600">admin@demo.example</span>
+    </nav>
+  </header>
+  <main class="flex-1 max-w-2xl mx-auto w-full px-6 py-8">
+    <a href="#notes" class="text-sm text-slate-600 hover:underline">← Back to notes</a>
+    <h1 class="text-2xl font-semibold mt-2 mb-6">New note</h1>
+    <form data-test-id="note-form" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium mb-1" for="title">Title</label>
+        <input id="title" name="title" required class="w-full rounded-md border border-slate-300 px-3 py-2"/>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1" for="body">Body</label>
+        <textarea id="body" name="body" rows="6" class="w-full rounded-md border border-slate-300 px-3 py-2"></textarea>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="submit" class="rounded-md bg-slate-900 text-white px-4 py-2 text-sm">Save</button>
+        <a href="#notes" class="text-sm text-slate-600 hover:underline">Cancel</a>
+      </div>
+    </form>
+  </main>
+</section>
+
+<div class="mock-divider"><span>admin: users</span></div>
+
+<!-- ──────────────── admin-users (/admin/users) ──────────────── -->
+<section id="admin-users" class="min-h-screen flex flex-col">
+  <header class="border-b border-slate-200">
+    <nav class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <a href="#home" class="font-semibold tracking-tight">s-egg-min</a>
+        <a href="#notes" class="text-sm font-medium text-slate-700 hover:underline">Notes</a>
+        <a href="#admin-users" class="text-sm font-medium text-slate-900 underline-offset-4 underline">Admin · Users</a>
+      </div>
+      <span class="text-sm text-slate-600">admin@demo.example</span>
+    </nav>
+  </header>
+  <main class="flex-1 max-w-5xl mx-auto w-full px-6 py-8">
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-semibold">Users</h1>
+      <button class="rounded-md bg-slate-900 text-white px-4 py-2 text-sm">+ Add user</button>
+    </div>
+    <div class="overflow-hidden border border-slate-200 rounded-lg">
+      <table class="w-full text-sm">
+        <thead class="bg-slate-50 text-left">
+          <tr>
+            <th class="px-4 py-2 font-medium">Email</th>
+            <th class="px-4 py-2 font-medium">Role</th>
+            <th class="px-4 py-2 font-medium">Status</th>
+            <th class="px-4 py-2 font-medium text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200" data-test-id="users-list">
+          <tr>
+            <td class="px-4 py-3 font-medium">admin@demo.example</td>
+            <td class="px-4 py-3">
+              <select class="text-sm rounded-md border border-slate-300 px-2 py-1">
+                <option selected>admin</option>
+                <option>user</option>
+              </select>
+            </td>
+            <td class="px-4 py-3">
+              <span class="inline-flex items-center rounded-full bg-emerald-100 text-emerald-900 px-2 py-0.5 text-xs">active</span>
+            </td>
+            <td class="px-4 py-3 text-right">
+              <button class="text-rose-600 hover:underline text-sm">Disable</button>
+            </td>
+          </tr>
+          <tr class="bg-slate-50/50">
+            <td colspan="4" class="px-4 py-3 text-center text-sm text-slate-500 italic">
+              (After "+ Add user" → new row appears here. After "Disable" → status flips to "disabled" + button reads "Enable".)
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="mt-6 text-sm">
+      <summary class="cursor-pointer text-slate-700">Add user form (modal or inline)</summary>
+      <form data-test-id="add-user-form" class="mt-4 space-y-3 max-w-md border border-slate-200 rounded-lg p-4">
+        <div>
+          <label class="block text-xs font-medium mb-1" for="new-email">Email</label>
+          <input id="new-email" name="email" type="email" required class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"/>
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1" for="new-password">Password</label>
+          <input id="new-password" name="password" type="password" required minlength="8" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"/>
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1" for="new-role">Role</label>
+          <select id="new-role" name="role" class="rounded-md border border-slate-300 px-2 py-1 text-sm">
+            <option value="user" selected>user</option>
+            <option value="admin">admin</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2 pt-2">
+          <button type="submit" class="rounded-md bg-slate-900 text-white px-4 py-2 text-sm">Create user</button>
+          <button type="button" class="text-sm text-slate-600 hover:underline">Cancel</button>
+        </div>
+      </form>
+    </details>
+  </main>
+</section>
+
+<div class="mock-divider"><span>sign-in (vendored from auth-module)</span></div>
+
+<!-- ──────── sign-in-mock — visual reference only, NOT ported ──────── -->
+<section id="sign-in-mock" class="min-h-screen flex items-center justify-center px-6">
+  <div class="max-w-sm w-full">
+    <h1 class="text-2xl font-semibold mb-2">Sign in</h1>
+    <p class="text-sm text-slate-500 mb-6">
+      <strong>Note for phase 04</strong>: this section is visual reference
+      only. The real <code>/sign-in</code> page comes from
+      <code>auth-module/app/(auth)/sign-in/</code>. Do NOT port this
+      mock.
+    </p>
+    <form class="space-y-3 border border-slate-200 rounded-lg p-4 opacity-50">
+      <div>
+        <label class="block text-xs font-medium mb-1">Email</label>
+        <input type="email" placeholder="admin@demo.example" disabled class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm bg-slate-50"/>
+      </div>
+      <div>
+        <label class="block text-xs font-medium mb-1">Password</label>
+        <input type="password" placeholder="demo1234" disabled class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm bg-slate-50"/>
+      </div>
+      <button disabled class="w-full rounded-md bg-slate-900 text-white px-4 py-2 text-sm">Sign in</button>
+    </form>
+  </div>
+</section>
+
+</body>
+</html>

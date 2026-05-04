@@ -1,49 +1,40 @@
-# assets/ — binary inputs for the s-egg
+# assets/ — s-egg-min
 
-> The ONLY source of binary inputs. Strict allowlist.
+> Single placeholder logo. That's it. This is intentional —
+> minimum hatchable egg.
+
+## Inventory
+
+```
+assets/
+  README.md      ← this file
+  logo.svg       ← single placeholder logo, used in top nav
+```
+
+## Mapping
+
+- `logo.svg` — top-nav brand mark on every page (`/`, `/notes`,
+  `/admin/users`, etc.). Phase 04 copies to `public/logo.svg`.
 
 ## Allowed extensions
 
-- `logo.{svg,png,webp}` — brand mark.
-- `favicon.{ico,svg,png}` — favicon source.
-- `fonts/*.{woff2,woff,otf,ttf}` — self-hosted fonts. License in
-  `assets/fonts/LICENSE.txt` is required.
-- `images/*.{jpg,jpeg,png,webp,avif,svg}` — sample/demo images, hero
-  visuals, illustrations.
-- `pdf/*.pdf` — brand documents the app needs to render or link to
-  (ToS, privacy policy templates, sample brochures).
-- `data/*.{csv,tsv,json}` — alternative seed source if the brief
-  prefers CSV over `demo-data.json`.
-- `README.md` and `*/LICENSE.txt` — documentation and license files
-  are explicitly allowed (this README itself, plus `fonts/LICENSE.txt`).
+Standard oven-s allowlist (oven-s-1.0.1 + 1.0.5 patches):
 
-## Banned
-
-- Audio (`*.mp3`, `*.wav`, `*.m4a`) — unless the brief explicitly
-  whitelists it under `Stack overrides > Asset additions`.
-- Video (`*.mp4`, `*.mov`, `*.webm`) — same rule.
-- Meeting transcripts in any extension. The agent does not read them.
-- Whole datasets larger than 25 MB. Use a brief reference to an external
-  URL instead.
-- Anything not enumerated above.
-
-## Greppable
-
-The polish phase counts banned-extension hits with:
-
-```bash
-find assets -type f \
-  | rg -v '\.(svg|png|jpg|jpeg|webp|avif|ico|woff2|woff|otf|ttf|pdf|csv|tsv|json)$' \
-  | rg -v '(^|/)README\.md$' \
-  | rg -v '(^|/)LICENSE\.txt$' \
-  | wc -l
+```
+{svg,png,jpg,jpeg,webp,avif,ico,woff2,woff,otf,ttf,pdf,csv,tsv,json}
++ README.md, */LICENSE.txt
 ```
 
-The result is written to `KPIS.pass1.json >
-convention_violations.asset_violations`. Pass-1 floor:
-`asset_violations == 0`.
+Polish honesty grep (in `oven-s/prompts/06_polish.md`) confirms zero
+banned-extension hits. Floor: `asset_violations == 0`.
 
-> **Note (oven-s-1.0.1 patch)**: prior to this patch, `assets/README.md`
-> itself counted as a violation because `.md` wasn't on the allowlist
-> and there was no exception. The two `rg -v` lines above whitelist
-> `README.md` and `LICENSE.txt` files at any depth.
+## What this fixture deliberately does NOT include
+
+- No fonts (uses system stack via Tailwind defaults).
+- No favicon (Phase 04 generates a default Next.js favicon).
+- No images beyond the logo.
+- No PDFs, no data CSVs.
+
+This minimalism is the test: a brief that requires nothing fancy
+should produce a hatched egg without exercising the brittle
+asset-handling code paths.

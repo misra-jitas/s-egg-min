@@ -1,43 +1,46 @@
 {
-  "$schema": "Authoritative seed data for oven-s eggs. Phase 02 reads this and writes to the chosen adapter (turso INSERTs / sheets row appends / jsonrepo data files). Auth users are NOT seeded from here — they come from auth-module's auth_create_demo_user (admin@demo.example / demo1234, user@demo.example / demo1234) when the brief earns auth.",
+  "$schema": "Authoritative seed data for the s-egg-min regression test. Phase 02 reads this and writes to Turso (main store). Auth users are NOT seeded from here — they come from auth-module's auth_create_demo_user with the deterministic admin@demo.example / demo1234 pair (see BRIEF.md > Demo data scope).",
   "_meta": {
-    "convention_version": "oven-s-1.0",
+    "convention_version": "oven-s-1.0.6",
+    "fixture": "s-egg-min",
     "audit_table_template": "audit_YYYY_MM",
     "notes": [
-      "One top-level key per entity declared in BRIEF.md > Entities + relations.",
-      "Each entity is an array of rows. Field names are snake_case to match adapter conventions.",
-      "IDs should be stable strings so re-running seed is idempotent.",
-      "Do NOT put password hashes or session rows here — those live in auth-module's Turso db when applicable."
+      "Exactly 1 admin user seeded via auth_create_demo_user.",
+      "Exactly 1 note seeded — admin creates the second via the UI as part of the demo script.",
+      "No second user seeded — the test is that admin creates user@demo.example via /admin/users."
     ]
   },
   "entities": {
-    "_example_locations": [
+    "note": [
       {
-        "id": "loc_001",
-        "name": "Example Location 1",
-        "city": "Guadalajara",
-        "active": true,
-        "created_at": "2026-05-01T00:00:00Z"
-      },
-      {
-        "id": "loc_002",
-        "name": "Example Location 2",
-        "city": "Mexico City",
-        "active": true,
-        "created_at": "2026-05-01T00:00:00Z"
+        "id": "note_001",
+        "title": "Welcome to s-egg-min",
+        "body": "If you're reading this, the seed worked. Try creating another note above. Then go to /admin/users and create a second user.",
+        "author_id": "_resolve_at_seed_admin@demo.example",
+        "created_at": "2026-05-03T14:00:00Z",
+        "updated_at": "2026-05-03T14:00:00Z"
       }
     ]
   },
+  "auth_seed": [
+    {
+      "_note": "Phase 02 seed inserts ONE deterministic admin via auth-module's auth_create_demo_user. No second user. The whole point of the test is that admin creates user@demo.example via /admin/users.",
+      "email": "admin@demo.example",
+      "password": "demo1234",
+      "role": "admin",
+      "full_name": "Admin"
+    }
+  ],
   "audit_seed": [
     {
       "_note": "Phase 02 inserts one synthetic 'seed' audit row per seeded entity so audit_coverage starts at 1.0 from the first read.",
-      "ts": "2026-05-01T00:00:00Z",
+      "ts": "2026-05-03T14:00:00Z",
       "actor": "system",
       "action": "seed",
       "entity": "_meta",
       "entity_id": "initial",
       "before": null,
-      "after": { "note": "egg hatched, seed applied" },
+      "after": { "note": "s-egg-min hatched, seed applied" },
       "ip": null
     }
   ]

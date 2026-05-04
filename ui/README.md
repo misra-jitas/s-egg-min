@@ -1,47 +1,67 @@
-# ui/ — design source for the s-egg
+# ui/ — s-egg-min (minimum hatchable test)
 
-> The ONLY source of design. Source-level HTML/CSS/JS folder, typically a
-> Claude Design export.
+> Single static `index.html` mock with all 4 logical screens stacked
+> as `<section>` blocks. Vanilla HTML + Tailwind CDN (just for the
+> mock — phase 04 swaps to compiled Tailwind in the Next.js port).
+> No JS framework. No data flow.
+>
+> Phase 04 splits this into 4 routes per the table below.
 
 ## Layout
 
 ```
 ui/
-  README.md                 # this file — the screen index
-  tokens/
-    colors.css              # or tokens.json — palette, accent, neutrals
-    typography.css          # font-family, scale, line-height
-    spacing.css             # spacing scale, radii, shadows
-  screens/
-    <screen-slug>/
-      index.html            # the screen markup
-      notes.md              # optional: behavior notes
-  lib/                      # optional, for React-bundle exports
-    screens-*.jsx
+  README.md         ← this file
+  index.html        ← all 4 mock screens
+  tokens/           ← (empty — defaults are fine for a test egg)
 ```
 
-## Screen index
+## Screen index → route map
 
-List every screen below. Each row maps `ui/screens/<slug>/` to a brief
-flow (or auth route) and to the resulting Next.js `app/<route>/page.tsx`.
+| Screen `<section id="...">` | Route (`app/...`) | Audience | Notes |
+|---|---|---|---|
+| `home` | `/` | anon | Landing hero + sign-in CTA. |
+| `notes` | `/notes` | user/admin | Table: title, author email, created_at, edit/delete. CTA "New note". |
+| `notes-new` | `/notes/new` | user/admin | Form: title (required) + body (textarea). Submit → redirect to `/notes`. |
+| `admin-users` | `/admin/users` | admin | Table: email, role select, disabled toggle, "Add user" CTA. |
 
-| Screen slug | Brief flow | Route (app/...) | Notes |
-|-------------|------------|------------------|-------|
-| (fill in)   | (fill in)  | (fill in)        |       |
+Auth routes (`/sign-in`, etc.) are NOT in this mock — vendored from
+`auth-module/` at phase 02. Phase 04 styles them with the same
+tokens (system stack + neutral colors).
 
-## Conflict rules
+## Porting rules
 
-- If `ui/` and `BRIEF.md` disagree on design, **brief wins**. Phase 01
-  logs the conflict to `PLAN.md > Conflicts`.
-- If a brief flow has no matching screen, phase 04 improvises a layout
-  from `ui/tokens/*` + the closest existing screen, and logs to
-  `PLAN.md > UI gaps`. The bake does NOT halt.
-- Inline `style={{}}` from React-bundle exports is converted to Tailwind
-  utilities + token CSS vars during phase 04.
+This is vanilla HTML, NOT a Claude Design React-bundle.
 
-## Token KPI
+- **Preserve `id` attrs** (`<section id="home">` → `<Home/>` emits
+  `<section id="home">`). Polish honesty grep depends on these.
+- **Preserve `data-*` attrs** (`data-test-id`, `data-section`).
+- **Tailwind classes**: the mock uses Tailwind via CDN; phase 04
+  ports the same class names with `tailwind.config.ts` already in
+  place. No tokens to extract — defaults are good.
+- **No JS to translate**. Behaviors are server actions:
+  - `<form action={createNote}>` for `/notes/new`
+  - `<form action={addUser}>` for `/admin/users/new`
+  - Per-row buttons in `/admin/users` are `<form action={toggleDisable}>` etc.
+- **Empty / loading / error states**: phase 04 ships `loading.tsx`
+  + `error.tsx` siblings for each route. Skeleton loading (no
+  full-page spinner).
 
-`count(ui/screens/*/) → KPIS.pass1.json > ui_coverage.designed_screens`.
-The polish phase compares against `count(app/**/page.tsx)` (excluding
-`error.tsx`, `loading.tsx`, `not-found.tsx`, and the vendored
-`app/(auth)/**`) to compute `ui_coverage.ratio`.
+## What phase 04 must NOT do
+
+- Don't invent extra routes. The brief lists exactly 13 (8
+  vendored auth + 5 project). No more.
+- Don't add a rich-text editor. Notes are plain text.
+- Don't add pagination. Single page, all rows.
+- Don't add multi-language. English only.
+
+## Conflict resolution
+
+If the brief and this mock disagree on copy, **brief wins**. Logged
+to `PLAN.md > Conflicts`.
+
+## Why so terse
+
+This is a regression-test fixture. The minimum viable mock is the
+right call — it isolates pipeline bugs from "you wrote a confusing
+mock" bugs. If a real client egg fails, we can grow this fixture.
