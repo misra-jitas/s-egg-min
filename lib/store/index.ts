@@ -33,17 +33,14 @@ function build(backend: Backend): OvenStore {
   switch (backend) {
     case "turso": {
       // Lazy require so projects that don't pick turso don't load libsql.
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
       const { createTursoStore } = require("./turso") as typeof import("./turso");
       return createTursoStore();
     }
     case "sheets": {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
       const { createSheetsStore } = require("./sheets") as typeof import("./sheets");
       return createSheetsStore();
     }
     case "jsonrepo": {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
       const { createJsonRepoStore } = require("./jsonrepo") as typeof import("./jsonrepo");
       return createJsonRepoStore();
     }

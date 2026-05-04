@@ -67,7 +67,6 @@ function getApi(): { api: SheetsApi; spreadsheetId: string } {
   const id = process.env.SHEET_ID;
   if (!raw) throw new Error("sheets adapter: GOOGLE_SERVICE_ACCOUNT_JSON unset");
   if (!id) throw new Error("sheets adapter: SHEET_ID unset");
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { google } = require("googleapis") as {
     google: {
       auth: { GoogleAuth: new (config: unknown) => unknown };
@@ -216,13 +215,16 @@ export function createSheetsStore(): OvenStore {
         );
       }
       if (filter?.order && filter.order.length > 0) {
-        const [first] = filter.order;
-        rows.sort((a, b) => {
-          const av = a[first.field];
-          const bv = b[first.field];
-          const cmp = av == null ? -1 : bv == null ? 1 : av < bv ? -1 : av > bv ? 1 : 0;
-          return first.dir === "desc" ? -cmp : cmp;
-        });
+        const first = filter.order[0];
+        if (first) {
+          const f = first;
+          rows.sort((a, b) => {
+            const av = a[f.field];
+            const bv = b[f.field];
+            const cmp = av == null ? -1 : bv == null ? 1 : av < bv ? -1 : av > bv ? 1 : 0;
+            return f.dir === "desc" ? -cmp : cmp;
+          });
+        }
       }
       const start = filter?.offset ?? 0;
       const end = filter?.limit != null ? start + filter.limit : undefined;

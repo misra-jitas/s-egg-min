@@ -44,7 +44,6 @@ function getClient(): LibsqlClient {
   if (!url) {
     throw new Error("turso adapter: TURSO_DATABASE_URL is not set");
   }
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { createClient } = require("@libsql/client") as {
     createClient: (config: { url: string; authToken?: string }) => LibsqlClient;
   };

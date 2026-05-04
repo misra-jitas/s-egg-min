@@ -18,6 +18,8 @@ out/
 .oven_start_time
 .oven_started_at
 .oven_phase_*_start
+.oven_phase_durations.json
+.oven_auto_provision.json
 
 # turso local replicas (when developer uses libsql locally)
 *.db
@@ -28,3 +30,4 @@ out/
 coverage/
 playwright-report/
 test-results/
+tsconfig.tsbuildinfo

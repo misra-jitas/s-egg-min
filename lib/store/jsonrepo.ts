@@ -66,7 +66,6 @@ function getOctokit(): { o: OctokitContents; owner: string; repo: string } {
   if (!ref) throw new Error("jsonrepo adapter: GITHUB_REPO unset");
   const [o, r] = ref.split("/");
   if (!o || !r) throw new Error(`jsonrepo adapter: GITHUB_REPO must be 'owner/repo', got '${ref}'`);
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { Octokit } = require("@octokit/rest") as {
     Octokit: new (config: { auth: string }) => OctokitContents;
   };
@@ -80,9 +79,7 @@ async function readBundled(table: string): Promise<Row[]> {
   // Bundled at build: app reads from a relative path. Server-side we can
   // also read from the filesystem. For simplicity we always go through
   // the GitHub API on writes; reads can come from the bundled file.
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const fs = require("node:fs/promises") as typeof import("node:fs/promises");
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const path = require("node:path") as typeof import("node:path");
   const file = path.join(process.cwd(), "data", `${table}.json`);
   try {
@@ -214,13 +211,16 @@ export function createJsonRepoStore(): OvenStore {
         );
       }
       if (filter?.order && filter.order.length > 0) {
-        const [first] = filter.order;
-        rows.sort((a, b) => {
-          const av = a[first.field];
-          const bv = b[first.field];
-          const cmp = av == null ? -1 : bv == null ? 1 : av < bv ? -1 : av > bv ? 1 : 0;
-          return first.dir === "desc" ? -cmp : cmp;
-        });
+        const first = filter.order[0];
+        if (first) {
+          const f = first;
+          rows.sort((a, b) => {
+            const av = a[f.field];
+            const bv = b[f.field];
+            const cmp = av == null ? -1 : bv == null ? 1 : av < bv ? -1 : av > bv ? 1 : 0;
+            return f.dir === "desc" ? -cmp : cmp;
+          });
+        }
       }
       const start = filter?.offset ?? 0;
       const end = filter?.limit != null ? start + filter.limit : undefined;
@@ -229,7 +229,8 @@ export function createJsonRepoStore(): OvenStore {
 
     async read(table, id) {
       const rows = await readBundled(table);
-      return rows.find((r) => r.id === id) ?? null;
+      const found = rows.find((r) => r.id === id);
+      return found ?? null;
     },
 
     async insert(table, row, ctx) {
@@ -259,8 +260,10 @@ export function createJsonRepoStore(): OvenStore {
       await withSha(path, async ({ rows }) => {
         const idx = rows.findIndex((r) => r.id === id);
         if (idx < 0) throw new Error(`jsonrepo.update: ${table}/${id} not found`);
-        before = rows[idx];
-        after = { ...before, ...patch };
+        const beforeRow = rows[idx];
+        if (!beforeRow) throw new Error(`jsonrepo.update: index drifted for ${table}/${id}`);
+        before = beforeRow;
+        after = { ...beforeRow, ...patch };
         const next = [...rows];
         next[idx] = after;
         return {
@@ -288,7 +291,9 @@ export function createJsonRepoStore(): OvenStore {
         if (idx < 0) {
           return { rows, message: `data: noop delete ${table}/${id}`, result: undefined };
         }
-        before = rows[idx];
+        const beforeRow = rows[idx];
+        if (!beforeRow) throw new Error(`jsonrepo.delete: index drifted for ${table}/${id}`);
+        before = beforeRow;
         const next = rows.filter((_, i) => i !== idx);
         return {
           rows: next,

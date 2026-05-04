@@ -1,0 +1,4 @@
+{
+  "extends": "next/core-web-vitals",
+  "ignorePatterns": ["auth-module/", "tests/s-egg/", ".next/", "node_modules/"]
+}

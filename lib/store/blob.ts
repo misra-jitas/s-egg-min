@@ -83,7 +83,6 @@ export async function putBlob(
   const path = `${bucket}/${id}.${ext}`;
 
   try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { put } = require("@vercel/blob") as typeof import("@vercel/blob");
     const res = await put(path, file as Blob, {
       access: "public",        // Always "public" at Vercel level; gate via API for private buckets.
@@ -126,7 +125,6 @@ export async function streamBlob(bucket: string, path: string): Promise<Response
   if (!gate) {
     return new Response("not found", { status: 404 });
   }
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { head } = require("@vercel/blob") as typeof import("@vercel/blob");
   try {
     const meta = await head(path);
@@ -152,7 +150,6 @@ export async function streamBlob(bucket: string, path: string): Promise<Response
  */
 export async function deleteBlob(path: string): Promise<BlobResult<void>> {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { del } = require("@vercel/blob") as typeof import("@vercel/blob");
     await del(path);
     return { ok: true, data: undefined };
